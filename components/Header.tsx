@@ -15,7 +15,7 @@ export function Header() {
         <Link href="/nosotros">Nosotros</Link>
       </nav>
       <Link className="header-cta" href="/contacto">
-        Iniciar proyecto <ArrowUpRight size={16} />
+        Pedir precio <ArrowUpRight size={16} />
       </Link>
     </header>
   );

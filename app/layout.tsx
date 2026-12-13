@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   publisher: 'Cynador',
   openGraph: {
     title: 'CYNADOR — Digital Business Engine',
-    description: 'Diseño, desarrollo web y SEO para empresas que no compiten por ser las más baratas.',
+    description: 'Páginas web, sistemas de reservas y SEO para negocios que quieren conseguir clientes por internet.',
     type: 'website',
     locale: 'es_DO',
     url: '/',

@@ -19,18 +19,18 @@ export async function POST(request: Request) {
     if (clean(data.website)) return NextResponse.json({ ok: true });
 
     const name = clean(data.name, 120);
-    const company = clean(data.company, 160);
+    const company = clean(data.company, 160) || name;
     const email = clean(data.email, 180);
     const phone = clean(data.phone, 80);
-    const service = clean(data.service, 160);
+    const service = clean(data.service, 160) || 'Página web';
     const budget = clean(data.budget, 100);
     const details = clean(data.details, 4000);
 
-    if (name.length < 2 || company.length < 2 || details.length < 20 || !/^\S+@\S+\.\S+$/.test(email)) {
-      return NextResponse.json({ error: 'Completa los datos del proyecto correctamente.' }, { status: 400 });
+    if (name.length < 2 || details.length < 5 || phone.replace(/\D/g, '').length < 7 || (email && !/^\S+@\S+\.\S+$/.test(email))) {
+      return NextResponse.json({ error: 'Revisa tu nombre, tu WhatsApp y cuéntanos qué necesitas.' }, { status: 400 });
     }
 
-    await addWebsiteLead({
+    const savedLead = await addWebsiteLead({
       name,
       company,
       email,
@@ -39,9 +39,12 @@ export async function POST(request: Request) {
       budget,
       details,
       source: 'Formulario de Cynador.com',
-    }).catch((error) => console.error('CRM lead capture failed', error));
+    }).catch((error) => {
+      console.error('CRM lead capture failed', error);
+      return null;
+    });
 
-    await notifyCommandCenter({
+    const notified = await notifyCommandCenter({
       kind: 'MESSAGE',
       sourceSite: 'cynador',
       sourceBrand: 'Cynador',
@@ -57,7 +60,11 @@ export async function POST(request: Request) {
     const gmailPassword = process.env.GMAIL_APP_PASSWORD?.replace(/\s/g, '');
     const to = process.env.CONTACT_TO_EMAIL || gmailUser;
 
+    // Si la solicitud ya quedó guardada o avisada, el cliente no debe ver un error por un fallo del correo.
+    const received = Boolean(savedLead) || notified.status === 'sent';
+
     if (!gmailUser || !gmailPassword || !to) {
+      if (received) return NextResponse.json({ ok: true });
       return NextResponse.json({ error: 'El correo todavía no está configurado. Escríbenos por WhatsApp.' }, { status: 503 });
     }
 
@@ -68,14 +75,20 @@ export async function POST(request: Request) {
       auth: { user: gmailUser, pass: gmailPassword },
     });
 
-    await transporter.sendMail({
+    const mail = {
       from: `"${process.env.CONTACT_FROM_NAME || 'Cynador Web'}" <${gmailUser}>`,
       to,
-      replyTo: email,
+      ...(email ? { replyTo: email } : {}),
       subject: `Nuevo proyecto Cynador — ${company}`,
       text: `Nombre: ${name}\nEmpresa: ${company}\nEmail: ${email}\nWhatsApp: ${phone}\nServicio: ${service}\nInversión: ${budget}\n\nProyecto:\n${details}`,
       html: `<div style="font-family:Arial,sans-serif;max-width:680px;margin:auto;color:#0a1728"><h1>Nuevo proyecto para Cynador</h1><table style="width:100%;border-collapse:collapse"><tr><td><b>Nombre</b></td><td>${escapeHtml(name)}</td></tr><tr><td><b>Empresa</b></td><td>${escapeHtml(company)}</td></tr><tr><td><b>Email</b></td><td>${escapeHtml(email)}</td></tr><tr><td><b>WhatsApp</b></td><td>${escapeHtml(phone)}</td></tr><tr><td><b>Servicio</b></td><td>${escapeHtml(service)}</td></tr><tr><td><b>Inversión</b></td><td>${escapeHtml(budget)}</td></tr></table><h2>Proyecto</h2><p style="white-space:pre-wrap">${escapeHtml(details)}</p></div>`,
-    });
+    };
+    try {
+      await transporter.sendMail(mail);
+    } catch (error) {
+      if (!received) throw error;
+      console.error('Cynador contact email failed (solicitud guardada)', (error as Error).message);
+    }
 
     return NextResponse.json({ ok: true });
   } catch (error) {

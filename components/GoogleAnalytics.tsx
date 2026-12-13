@@ -22,6 +22,17 @@ export function GoogleAnalytics() {
     });
   }, [pathname, ready]);
 
+  useEffect(() => {
+    function onClick(event: MouseEvent) {
+      const link = (event.target as Element | null)?.closest?.('a[href*="wa.me/"]');
+      if (!link) return;
+      const analyticsWindow = window as typeof window & { gtag?: (...args: unknown[]) => void };
+      analyticsWindow.gtag?.('event', 'whatsapp_click', { page_path: window.location.pathname });
+    }
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, []);
+
   if (pathname.startsWith('/admin')) return null;
 
   return (

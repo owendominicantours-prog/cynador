@@ -14,7 +14,11 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
     setStatus('sending');
     setMessage('');
     const form = event.currentTarget;
-    const body = Object.fromEntries(new FormData(form));
+    const query = new URLSearchParams(window.location.search);
+    const body = {
+      ...Object.fromEntries(new FormData(form)),
+      service: ['servicio', 'mercado', 'industria'].map((key) => query.get(key)).filter(Boolean).join(' · '),
+    };
 
     try {
       const response = await fetch('/api/contacto', {
@@ -25,8 +29,9 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || 'No pudimos enviar el mensaje.');
       form.reset();
+      (window as typeof window & { gtag?: (...args: unknown[]) => void }).gtag?.('event', 'generate_lead', { method: 'formulario' });
       setStatus('success');
-      setMessage('Recibimos tu proyecto. Te responderemos directamente.');
+      setMessage('Recibido. Te escribimos por WhatsApp con los siguientes pasos.');
     } catch (error) {
       setStatus('error');
       setMessage(error instanceof Error ? error.message : 'No pudimos enviar el mensaje.');
@@ -37,40 +42,17 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
     <form className={`contact-form${compact ? ' compact' : ''}`} onSubmit={submit}>
       <input name="website" className="honeypot" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <div className="field-row">
-        <label>Nombre<input name="name" required minLength={2} placeholder="Tu nombre" /></label>
-        <label>Empresa<input name="company" required minLength={2} placeholder="Nombre de la empresa" /></label>
+        <label>Nombre<input name="name" required minLength={2} autoComplete="name" placeholder="Tu nombre" /></label>
+        <label>WhatsApp<input name="phone" type="tel" required minLength={7} autoComplete="tel" placeholder="+1 829 000 0000" /></label>
       </div>
-      <div className="field-row">
-        <label>Email<input name="email" type="email" required placeholder="tu@empresa.com" /></label>
-        <label>WhatsApp<input name="phone" required placeholder="+1 829 000 0000" /></label>
-      </div>
-      <div className="field-row">
-        <label>Tipo de proyecto
-          <select name="service" defaultValue="Diseño y desarrollo web">
-            <option>Diseño y desarrollo web</option>
-            <option>Plataforma o sistema web</option>
-            <option>SEO técnico</option>
-            <option>SEO programático</option>
-            <option>E-commerce o reservas</option>
-          </select>
-        </label>
-        <label>Enfoque de inversión
-          <select name="budget" defaultValue="Busco la mejor solución">
-            <option>Busco la mejor solución</option>
-            <option>Proyecto estratégico prioritario</option>
-            <option>Tengo un presupuesto aprobado</option>
-            <option>Necesito definir el alcance</option>
-          </select>
-        </label>
-      </div>
-      <label>¿Qué necesitas construir?
-        <textarea name="details" required minLength={20} rows={compact ? 4 : 6} placeholder="Cuéntanos qué vende tu empresa, qué existe hoy y qué resultado buscas." />
+      <label>¿Qué vendes y qué necesitas?
+        <textarea name="details" required minLength={5} rows={compact ? 2 : 3} placeholder="Ej.: tengo un restaurante y quiero recibir reservas" />
       </label>
       <button className="primary-btn full" type="submit" disabled={status === 'sending'}>
         {status === 'sending' ? <LoaderCircle className="spin" size={18} /> : <ArrowRight size={18} />}
-        {status === 'sending' ? 'Enviando…' : 'Solicitar conversación estratégica'}
+        {status === 'sending' ? 'Enviando…' : 'Pedir precio'}
       </button>
-      <p className="form-note">No competimos por ser la opción más económica. No ofrecemos manejo de redes sociales.</p>
+      <p className="form-note">Te respondemos por WhatsApp. Sin compromiso.</p>
       {message && <p className={`form-status ${status}`} role="status">{status === 'success' && <CheckCircle2 size={17} />}{message}</p>}
     </form>
   );

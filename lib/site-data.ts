@@ -19,11 +19,12 @@ import {
 } from 'lucide-react';
 
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://cynador.com';
-export const contactPhoneE164 = '+18295539900';
-export const contactPhoneDisplay = '+1 (829) 553-9900';
+export const contactPhoneE164 = '+18294756298';
+export const contactPhoneDisplay = '+1 (829) 475-6298';
 export const whatsappNumber = contactPhoneE164.replace('+', '');
 export const contactEmail = 'cynador@gmail.com';
 export const whatsappUrl = `https://wa.me/${whatsappNumber}`;
+export const whatsappQuoteUrl = `${whatsappUrl}?text=${encodeURIComponent('Hola Cynador, quiero una página web. Mi negocio es: ')}`;
 export const proactivitisPlayStore = 'https://play.google.com/store/apps/details?id=com.proactivitis.app';
 
 export type Service = {
@@ -46,7 +47,7 @@ export const services: Service[] = [
     eyebrow: 'La percepción cambia el precio',
     promise: 'Una presencia digital imposible de confundir con una plantilla.',
     description:
-      'Dirección de arte, arquitectura de conversión y una experiencia visual a la altura de empresas que no compiten por ser las más baratas.',
+      'Dirección de arte, arquitectura de conversión y una experiencia visual a la altura de tu negocio.',
     deliverables: ['Estrategia y arquitectura', 'Diseño UX/UI a medida', 'Sistema visual responsive', 'Prototipo y dirección de contenido'],
     outcomes: ['Mayor percepción de valor', 'Mensaje comercial más claro', 'Mejor calidad de oportunidades'],
     icon: Globe2,

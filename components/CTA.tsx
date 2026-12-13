@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, MessageCircle } from 'lucide-react';
+import { whatsappQuoteUrl } from '@/lib/site-data';
 
 export function CTA() {
   return (
@@ -9,10 +10,10 @@ export function CTA() {
         <Image src="/visuals/sections/final-cta-portal.png" width={1600} height={1000} alt="" />
       </div>
       <div className="wrap portal-content">
-        <span className="kicker">El siguiente sistema puede ser el tuyo</span>
-        <h2>Tu negocio ya tiene potencial.<br />Ahora necesita una <em>ventaja.</em></h2>
-        <p>Si buscas la opción más barata, no somos el equipo correcto. Si quieres construir un activo digital serio, conversemos.</p>
-        <Link className="primary-btn" href="/contacto">Presentar mi proyecto <ArrowRight size={18} /></Link>
+        <span className="kicker">Cuéntanos tu proyecto</span>
+        <h2>¿Cuánto cuesta<br />tu <em>página web?</em></h2>
+        <p>Depende de lo que necesites. Dinos qué vendes y qué quieres lograr, y te respondemos con una propuesta clara y su precio. Preguntar no te compromete.</p>
+        <div className="cta-actions"><a className="primary-btn" href={whatsappQuoteUrl} target="_blank" rel="noreferrer"><MessageCircle size={18} /> Pedir precio por WhatsApp</a><Link className="ghost-btn" href="/contacto">Dejar mis datos <ArrowRight size={17} /></Link></div>
       </div>
     </section>
   );

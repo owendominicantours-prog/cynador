@@ -19,11 +19,12 @@ import {
   Sparkles,
   Workflow,
   Smartphone,
+  MessageCircle,
 } from 'lucide-react';
 import { CTA } from '@/components/CTA';
 import { JsonLd } from '@/components/JsonLd';
 import { ProjectCard } from '@/components/ProjectCard';
-import { industries, markets, proactivitisPlayStore, projects, services, totalProgrammaticPages } from '@/lib/site-data';
+import { industries, markets, proactivitisPlayStore, projects, services, totalProgrammaticPages, whatsappQuoteUrl } from '@/lib/site-data';
 import { buildMetadata, itemListSchema, organizationId, projectsItemList, schemaGraph, servicesItemList, webPageSchema } from '@/lib/seo';
 
 const homeTitle = 'Diseño web, desarrollo y SEO de alto nivel';
@@ -66,16 +67,16 @@ export default function Home() {
         <div className="hero-stars" aria-hidden="true" />
         <div className="wrap hero-layout">
           <div className="hero-copy">
-            <span className="eyebrow"><span className="live-dot" /> Digital business engine</span>
-            <h1 id="hero-title">No hacemos<br /><span>páginas baratas.</span><br />Construimos <em>ventajas.</em></h1>
-            <p>Diseño web, desarrollo y SEO para empresas que quieren convertirse en la referencia de su mercado.</p>
+            <span className="eyebrow"><span className="live-dot" /> Diseño web · Reservas · SEO</span>
+            <h1 id="hero-title">Páginas web<br /><span>que te traen</span><br /><em>clientes.</em></h1>
+            <p>Diseñamos tu web, la preparamos para Google y la conectamos con WhatsApp, reservas y pagos. Cuéntanos qué vendes y te decimos qué necesitas y cuánto cuesta.</p>
             <div className="hero-actions">
-              <Link className="primary-btn" href="/contacto">Iniciar un proyecto <ArrowRight size={18} /></Link>
-              <Link className="ghost-btn" href="/casos/proactivitis"><span className="play-dot">↗</span> Ver cómo escalamos Proactivitis</Link>
+              <a className="primary-btn" href={whatsappQuoteUrl} target="_blank" rel="noreferrer"><MessageCircle size={18} /> Pedir precio por WhatsApp</a>
+              <Link className="ghost-btn" href="/contacto"><span className="play-dot">↗</span> Prefiero que me escriban</Link>
             </div>
             <div className="hero-qualifier">
-              <span><b>No competimos por precio</b></span>
-              <span>Cada proyecto se construye <b>a medida</b></span>
+              <span><b>Pedir precio no te compromete</b></span>
+              <span><Link href="/proyectos">Ver webs que ya funcionan</Link></span>
             </div>
           </div>
 
@@ -101,7 +102,7 @@ export default function Home() {
           <span><BadgeCheck size={17} /> Estrategia antes de diseño</span>
           <span><Code2 size={17} /> Código propio y escalable</span>
           <span><Search size={17} /> SEO desde la arquitectura</span>
-          <span><ShieldCheck size={17} /> Proyectos de inversión seria</span>
+          <span><ShieldCheck size={17} /> Precio cerrado antes de empezar</span>
         </div>
       </section>
 
@@ -116,7 +117,7 @@ export default function Home() {
         <div className="wrap capability-line">
           {[
             [Globe2, 'Estrategia', 'Entender dónde se crea el valor.'],
-            [Sparkles, 'Diseño', 'Hacer que el precio se sienta lógico.'],
+            [Sparkles, 'Diseño', 'Que el cliente entienda qué vendes y confíe.'],
             [Braces, 'Código', 'Convertir la visión en un activo.'],
             [BarChart3, 'Crecimiento', 'Capturar demanda de forma acumulativa.'],
           ].map(([Icon, title, text], index) => {
