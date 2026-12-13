@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server';
-import nodemailer from 'nodemailer';
 import { addWebsiteLead } from '@/lib/crm-store';
 import { notifyCommandCenter } from '@/lib/command-center';
+import { enviarCorreo } from '@/lib/correo';
+import { demasiados } from '@/lib/limite';
 
 export const runtime = 'nodejs';
 
@@ -15,6 +16,7 @@ function escapeHtml(value: string) {
 
 export async function POST(request: Request) {
   try {
+    if (demasiados(request)) return NextResponse.json({ error: 'Espera unos minutos e inténtalo de nuevo.' }, { status: 429 });
     const data = await request.json();
     if (clean(data.website)) return NextResponse.json({ ok: true });
 
@@ -62,29 +64,13 @@ export async function POST(request: Request) {
 
     // Si la solicitud ya quedó guardada o avisada, el cliente no debe ver un error por un fallo del correo.
     const received = Boolean(savedLead) || notified.status === 'sent';
-
-    if (!gmailUser || !gmailPassword || !to) {
-      if (received) return NextResponse.json({ ok: true });
-      return NextResponse.json({ error: 'El correo todavía no está configurado. Escríbenos por WhatsApp.' }, { status: 503 });
-    }
-
-    const transporter = nodemailer.createTransport({
-      ...(process.env.SELF_HOSTED === 'true'
-        ? { host: 'smtp.gmail.com', port: 587, secure: false, requireTLS: true }
-        : { service: 'gmail' }),
-      auth: { user: gmailUser, pass: gmailPassword },
-    });
-
-    const mail = {
-      from: `"${process.env.CONTACT_FROM_NAME || 'Cynador Web'}" <${gmailUser}>`,
-      to,
-      ...(email ? { replyTo: email } : {}),
-      subject: `Nuevo proyecto Cynador — ${company}`,
-      text: `Nombre: ${name}\nEmpresa: ${company}\nEmail: ${email}\nWhatsApp: ${phone}\nServicio: ${service}\nInversión: ${budget}\n\nProyecto:\n${details}`,
-      html: `<div style="font-family:Arial,sans-serif;max-width:680px;margin:auto;color:#0a1728"><h1>Nuevo proyecto para Cynador</h1><table style="width:100%;border-collapse:collapse"><tr><td><b>Nombre</b></td><td>${escapeHtml(name)}</td></tr><tr><td><b>Empresa</b></td><td>${escapeHtml(company)}</td></tr><tr><td><b>Email</b></td><td>${escapeHtml(email)}</td></tr><tr><td><b>WhatsApp</b></td><td>${escapeHtml(phone)}</td></tr><tr><td><b>Servicio</b></td><td>${escapeHtml(service)}</td></tr><tr><td><b>Inversión</b></td><td>${escapeHtml(budget)}</td></tr></table><h2>Proyecto</h2><p style="white-space:pre-wrap">${escapeHtml(details)}</p></div>`,
-    };
     try {
-      await transporter.sendMail(mail);
+      await enviarCorreo({
+        asunto: `Nuevo proyecto Cynador — ${company}`,
+        responderA: email || undefined,
+        texto: `Nombre: ${name}\nEmpresa: ${company}\nEmail: ${email}\nWhatsApp: ${phone}\nServicio: ${service}\n\nProyecto:\n${details}`,
+        html: `<div style="font-family:Arial,sans-serif;max-width:680px;margin:auto;color:#0a1728"><h1>Nuevo proyecto para Cynador</h1><table style="width:100%;border-collapse:collapse"><tr><td><b>Nombre</b></td><td>${escapeHtml(name)}</td></tr><tr><td><b>Empresa</b></td><td>${escapeHtml(company)}</td></tr><tr><td><b>Email</b></td><td>${escapeHtml(email)}</td></tr><tr><td><b>WhatsApp</b></td><td>${escapeHtml(phone)}</td></tr><tr><td><b>Servicio</b></td><td>${escapeHtml(service)}</td></tr><tr><td><b>Inversión</b></td><td>${escapeHtml(budget)}</td></tr></table><h2>Proyecto</h2><p style="white-space:pre-wrap">${escapeHtml(details)}</p></div>`,
+      });
     } catch (error) {
       if (!received) throw error;
       console.error('Cynador contact email failed (solicitud guardada)', (error as Error).message);

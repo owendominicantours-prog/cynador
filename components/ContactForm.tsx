@@ -1,11 +1,10 @@
 'use client';
 
 import { FormEvent, useState } from 'react';
-import { ArrowRight, CheckCircle2, LoaderCircle } from 'lucide-react';
 
 type Status = 'idle' | 'sending' | 'success' | 'error';
 
-export function ContactForm({ compact = false }: { compact?: boolean }) {
+export function ContactForm() {
   const [status, setStatus] = useState<Status>('idle');
   const [message, setMessage] = useState('');
 
@@ -31,7 +30,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
       form.reset();
       (window as typeof window & { gtag?: (...args: unknown[]) => void }).gtag?.('event', 'generate_lead', { method: 'formulario' });
       setStatus('success');
-      setMessage('Recibido. Te escribimos por WhatsApp con los siguientes pasos.');
+      setMessage('Recibido. Te escribimos por WhatsApp.');
     } catch (error) {
       setStatus('error');
       setMessage(error instanceof Error ? error.message : 'No pudimos enviar el mensaje.');
@@ -39,21 +38,18 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
   }
 
   return (
-    <form className={`contact-form${compact ? ' compact' : ''}`} onSubmit={submit}>
-      <input name="website" className="honeypot" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-      <div className="field-row">
-        <label>Nombre<input name="name" required minLength={2} autoComplete="name" placeholder="Tu nombre" /></label>
-        <label>WhatsApp<input name="phone" type="tel" required minLength={7} autoComplete="tel" placeholder="+1 829 000 0000" /></label>
+    <form className="form" onSubmit={submit}>
+      <input name="website" className="trampa" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+      <div className="par">
+        <label>Nombre<input name="name" required minLength={2} autoComplete="name" /></label>
+        <label>WhatsApp<input name="phone" type="tel" required minLength={7} autoComplete="tel" /></label>
       </div>
       <label>¿Qué vendes y qué necesitas?
-        <textarea name="details" required minLength={5} rows={compact ? 2 : 3} placeholder="Ej.: tengo un restaurante y quiero recibir reservas" />
+        <textarea name="details" required minLength={5} rows={3} placeholder="Ej.: tengo un restaurante y quiero recibir reservas" />
       </label>
-      <button className="primary-btn full" type="submit" disabled={status === 'sending'}>
-        {status === 'sending' ? <LoaderCircle className="spin" size={18} /> : <ArrowRight size={18} />}
-        {status === 'sending' ? 'Enviando…' : 'Pedir precio'}
-      </button>
-      <p className="form-note">Te respondemos por WhatsApp. Sin compromiso.</p>
-      {message && <p className={`form-status ${status}`} role="status">{status === 'success' && <CheckCircle2 size={17} />}{message}</p>}
+      {message && <p className={`aviso ${status === 'success' ? 'bien' : 'mal'}`} role="status">{message}</p>}
+      <button className="boton comprar ancho" type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Enviando…' : 'Pedir precio a medida'}</button>
+      <small>Te respondemos por WhatsApp. No te compromete a nada.</small>
     </form>
   );
 }

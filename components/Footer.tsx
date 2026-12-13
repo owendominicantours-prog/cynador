@@ -1,43 +1,35 @@
 import Link from 'next/link';
-import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
 import { Brand } from '@/components/Brand';
-import { contactEmail, contactPhoneDisplay, contactPhoneE164, services, whatsappUrl } from '@/lib/site-data';
+import { contactEmail, contactPhoneDisplay, contactPhoneE164, whatsappQuoteUrl } from '@/lib/site-data';
+import { productos } from '@/lib/planes';
 
 export function Footer() {
   return (
-    <footer className="footer">
-      <div className="footer-main wrap">
-        <div className="footer-brand">
-          <Brand />
-          <p>Digital business engine.</p>
-          <span>Diseño. Desarrollo. SEO.</span>
-        </div>
-        <div>
-          <b>Servicios</b>
-          {services.slice(0, 5).map((service) => (
-            <Link key={service.slug} href={`/servicios/${service.slug}`}>{service.shortName}</Link>
-          ))}
-        </div>
-        <div>
-          <b>Explorar</b>
-          <Link href="/proyectos">Proyectos</Link>
+    <footer className="pie">
+      <div className="caja columnas">
+        <div><Brand /><p>Páginas web, SEO y marketing para negocios. Desde República Dominicana, para cualquier país.</p></div>
+        <div><b>Comprar</b>{productos.map((p) => <Link key={p.slug} href={`/comprar/${p.slug}`}>{p.nombre}</Link>)}</div>
+        <div><b>Cynador</b>
+          <Link href="/precios">Precios</Link>
+          <Link href="/cuanto-cuesta-una-pagina-web">Cuánto cuesta una página web</Link>
+          <Link href="/proyectos">Páginas que hicimos</Link>
           <Link href="/casos/proactivitis">Caso Proactivitis</Link>
+          <Link href="/servicios">Servicios</Link>
+          <Link href="/servicios/agencia-seo">Agencia SEO</Link>
+          <Link href="/servicios/agencia-de-desarrollo-web">Agencia de desarrollo web</Link>
+          <Link href="/servicios/landing-pages">Landing pages</Link>
+          <Link href="/servicios/agencia-de-e-commerce">Tiendas online</Link>
           <Link href="/nosotros">Nosotros</Link>
-          <Link href="/contacto">Contacto</Link>
+          <Link href="/condiciones">Condiciones</Link>
         </div>
-        <div>
-          <b>Contacto</b>
-          <a href={`mailto:${contactEmail}`}><Mail size={14} /> {contactEmail}</a>
-          <a href={`tel:${contactPhoneE164}`}><Phone size={14} /> {contactPhoneDisplay}</a>
-          <a href={`${whatsappUrl}?text=Hola%20Cynador%2C%20quiero%20hablar%20sobre%20un%20proyecto`} target="_blank" rel="noreferrer">WhatsApp directo <ArrowUpRight size={14} /></a>
-          <span><MapPin size={14} /> República Dominicana</span>
-          <Link href="/contacto">Hablar de un proyecto <ArrowUpRight size={14} /></Link>
+        <div><b>Contacto</b>
+          <a href={whatsappQuoteUrl} target="_blank" rel="noreferrer">WhatsApp</a>
+          <a href={`tel:${contactPhoneE164}`}>{contactPhoneDisplay}</a>
+          <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+          <Link href="/contacto">Pedir un precio a medida</Link>
         </div>
       </div>
-      <div className="footer-bottom wrap">
-        <span>© 2026 CYNADOR. Todos los derechos reservados.</span>
-        <span>Construimos desde el Caribe para el mundo.</span>
-      </div>
+      <div className="caja abajo">© 2026 Cynador</div>
     </footer>
   );
 }

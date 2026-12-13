@@ -1,232 +1,140 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import { TechnologyVisual } from '@/components/TechnologyVisual';
 import Link from 'next/link';
-import {
-  ArrowRight,
-  ArrowUpRight,
-  BadgeCheck,
-  BarChart3,
-  Braces,
-  Check,
-  ChevronRight,
-  Code2,
-  Gauge,
-  Globe2,
-  Layers3,
-  Search,
-  ShieldCheck,
-  Sparkles,
-  Workflow,
-  Smartphone,
-  MessageCircle,
-} from 'lucide-react';
+import { MessageCircle } from 'lucide-react';
 import { CTA } from '@/components/CTA';
 import { JsonLd } from '@/components/JsonLd';
+import { Planes, Sueltos } from '@/components/Planes';
+import { Preguntas } from '@/components/Preguntas';
 import { ProjectCard } from '@/components/ProjectCard';
-import { industries, markets, proactivitisPlayStore, projects, services, totalProgrammaticPages, whatsappQuoteUrl } from '@/lib/site-data';
+import { serviciosAgencia } from '@/lib/agencia';
+import { faqSchema, preguntasVenta } from '@/lib/preguntas';
+import { planes, usd } from '@/lib/planes';
+import { getProject, proactivitisPlayStore, services, siteUrl, whatsappQuoteUrl } from '@/lib/site-data';
 import { buildMetadata, itemListSchema, organizationId, projectsItemList, schemaGraph, servicesItemList, webPageSchema } from '@/lib/seo';
 
-const homeTitle = 'Diseño web, desarrollo y SEO de alto nivel';
-const homeDescription = 'Cynador construye páginas web premium, plataformas, aplicaciones y sistemas SEO para empresas que quieren convertirse en la referencia de su mercado.';
+const title = 'Diseño web, desarrollo y SEO en República Dominicana';
+const description = 'Cynador construye páginas web, tiendas, plataformas y sistemas SEO que traen clientes. Desde US$500, con el 50 % al empezar y el 50 % al terminar.';
+export const metadata: Metadata = buildMetadata({ title, description, path: '/', keywords: ['agencia de marketing digital', 'diseño web', 'desarrollo web', 'agencia SEO', 'SEO programático', 'desarrollo de aplicaciones', 'páginas web República Dominicana', 'agencia de marketing digital Punta Cana'] });
 
-export const metadata: Metadata = buildMetadata({
-  title: homeTitle,
-  description: homeDescription,
-  path: '/',
-  keywords: ['agencia de marketing digital', 'diseño web premium', 'desarrollo web', 'agencia SEO', 'SEO programático', 'desarrollo de aplicaciones'],
-});
-
-const nodes = [
-  { src: '/visuals/nodes/node-brand.png', label: 'MARCA', className: 'node-brand' },
-  { src: '/visuals/nodes/node-web.png', label: 'WEB', className: 'node-web' },
-  { src: '/visuals/nodes/node-search.png', label: 'GOOGLE', className: 'node-search' },
-  { src: '/visuals/nodes/node-bookings.png', label: 'SISTEMAS', className: 'node-bookings' },
-  { src: '/visuals/nodes/node-sales.png', label: 'VENTAS', className: 'node-sales' },
-];
-
-const process = [
-  { number: '01', name: 'Descubrimos', text: 'Entendemos el negocio, la oferta, los datos y la oportunidad antes de dibujar una pantalla.' },
-  { number: '02', name: 'Diseñamos', text: 'Creamos la arquitectura, el mensaje y la experiencia que justifican una decisión premium.' },
-  { number: '03', name: 'Construimos', text: 'Desarrollamos código, contenido, integraciones y medición con una base que puede crecer.' },
-  { number: '04', name: 'Escalamos', text: 'Activamos SEO, nuevas rutas e iteraciones usando señales reales del mercado.' },
-];
+const muestras = ['caribbean-buggy', 'santo-domingo', 'saona', 'party-boat'];
+const quien = [
+  ['Haces un servicio concreto y quieres que te escriban', 'Salón, taller, técnico, consultor, fotógrafo', planes[0]],
+  ['Tienes varios servicios, un menú o un catálogo', 'Restaurante, clínica, abogado, tienda', planes[1]],
+  ['Quieres cobrar en línea y no perder ningún cliente', 'Hotel, excursiones, inmobiliaria, empresa con vendedores', planes[2]],
+] as const;
 
 export default function Home() {
-  const featured = projects[0];
-
   return (
     <main>
       <JsonLd data={schemaGraph([
-        webPageSchema({ path: '/', name: homeTitle, description: homeDescription, mainEntityId: organizationId, primaryImage: '/projects/proactivitis.png' }),
+        webPageSchema({ path: '/', name: title, description, mainEntityId: organizationId }),
         itemListSchema({ path: '/', idSuffix: 'services', name: 'Servicios principales de Cynador', items: servicesItemList }),
         itemListSchema({ path: '/', idSuffix: 'featured-projects', name: 'Proyectos destacados de Cynador', items: projectsItemList.slice(0, 5) }),
+        faqSchema(`${siteUrl}/#preguntas`, preguntasVenta),
       ])} />
-      <section className="hero" aria-labelledby="hero-title">
-        <div className="hero-grid-lines" aria-hidden="true" />
-        <div className="hero-stars" aria-hidden="true" />
-        <div className="wrap hero-layout">
-          <div className="hero-copy">
-            <span className="eyebrow"><span className="live-dot" /> Diseño web · Reservas · SEO</span>
-            <h1 id="hero-title">Páginas web<br /><span>que te traen</span><br /><em>clientes.</em></h1>
-            <p>Diseñamos tu web, la preparamos para Google y la conectamos con WhatsApp, reservas y pagos. Cuéntanos qué vendes y te decimos qué necesitas y cuánto cuesta.</p>
-            <div className="hero-actions">
-              <a className="primary-btn" href={whatsappQuoteUrl} target="_blank" rel="noreferrer"><MessageCircle size={18} /> Pedir precio por WhatsApp</a>
-              <Link className="ghost-btn" href="/contacto"><span className="play-dot">↗</span> Prefiero que me escriban</Link>
+      <section className="portada">
+        <div className="caja">
+          <div className="portada-texto">
+            <h1>Diseño web que convierte visitas en clientes</h1>
+            <p>Ahora mismo alguien busca en Google lo que tú vendes. Hacemos la página que te encuentra ese cliente, lo convence y lo pone a escribirte.</p>
+            <div className="acciones">
+              <a className="boton comprar" href="#precios">Quiero mi página</a>
+              <a className="boton contorno" href={whatsappQuoteUrl} target="_blank" rel="noreferrer"><MessageCircle aria-hidden="true" /> Preguntar por WhatsApp</a>
             </div>
-            <div className="hero-qualifier">
-              <span><b>Pedir precio no te compromete</b></span>
-              <span><Link href="/proyectos">Ver webs que ya funcionan</Link></span>
-            </div>
+            <p className="portada-nota">Desde US$500. Empiezas con la mitad y pagas el resto cuando está terminada.</p>
           </div>
-
-          <div className="engine" aria-label="Cynador conecta marca, web, posicionamiento, sistemas y ventas">
-            <div className="engine-orbit orbit-one" />
-            <div className="engine-orbit orbit-two" />
-            <Image className="engine-core" src="/visuals/hero/cynador-engine-core.png" width={1100} height={1100} priority alt="Motor digital Cynador" />
-            {nodes.map((node) => (
-              <div className={`engine-node ${node.className}`} key={node.label}>
-                <Image src={node.src} width={320} height={320} alt="" />
-                <b>{node.label}</b>
-              </div>
-            ))}
-          </div>
-
-          <aside className="hero-metrics" aria-label="Capacidades">
-            <div><b>01</b><span>ESTRATEGIA</span><svg viewBox="0 0 130 30"><path d="M2 25 18 20 31 21 47 12 62 16 77 8 92 11 110 3 128 6" /></svg></div>
-            <div><b>02</b><span>DESARROLLO</span><svg viewBox="0 0 130 30"><path d="M2 26 18 24 31 18 47 20 62 9 77 13 92 8 110 10 128 2" /></svg></div>
-            <div><b>03</b><span>CRECIMIENTO</span><svg viewBox="0 0 130 30"><path d="M2 27 18 26 31 23 47 20 62 18 77 12 92 14 110 5 128 1" /></svg></div>
-          </aside>
-        </div>
-        <div className="hero-trust wrap">
-          <span><BadgeCheck size={17} /> Estrategia antes de diseño</span>
-          <span><Code2 size={17} /> Código propio y escalable</span>
-          <span><Search size={17} /> SEO desde la arquitectura</span>
-          <span><ShieldCheck size={17} /> Precio cerrado antes de empezar</span>
-        </div>
-      </section>
-
-      <section className="section manifesto">
-        <div className="wrap manifesto-grid">
-          <div>
-            <span className="kicker">La diferencia</span>
-            <h2>Tu competencia tiene una web.<br />Nosotros construiremos tu <em>ventaja.</em></h2>
-          </div>
-          <p>Una página bonita puede llamar la atención. Una plataforma pensada como negocio conecta percepción, tecnología, demanda y conversión para producir valor durante años.</p>
-        </div>
-        <div className="wrap capability-line">
-          {[
-            [Globe2, 'Estrategia', 'Entender dónde se crea el valor.'],
-            [Sparkles, 'Diseño', 'Que el cliente entienda qué vendes y confíe.'],
-            [Braces, 'Código', 'Convertir la visión en un activo.'],
-            [BarChart3, 'Crecimiento', 'Capturar demanda de forma acumulativa.'],
-          ].map(([Icon, title, text], index) => {
-            const CapabilityIcon = Icon as typeof Globe2;
-            return <article key={String(title)}><CapabilityIcon /><span className="cap-number">0{index + 1}</span><h3>{String(title)}</h3><p>{String(text)}</p></article>;
-          })}
-        </div>
-      </section>
-
-      <section className="section case-section">
-        <div className="wrap case-grid">
-          <div className="case-copy">
-            <span className="kicker">Caso principal · Proactivitis</span>
-            <h2>No construimos un sitio turístico.<br />Construimos una <em>máquina de demanda.</em></h2>
-            <p>{featured.summary} La solución une catálogo, reservas, contenido, SEO programático, aplicación móvil y operación en un solo sistema.</p>
-            <div className="case-metrics">
-              {featured.metrics?.map((metric) => <div key={metric.label}><b>{metric.value}</b><span>{metric.label}</span></div>)}
-            </div>
-            <p className="metric-disclaimer">Resultados actuales informados por la operación de Proactivitis. No representan una garantía para otros proyectos.</p>
-            <div className="case-links">
-              <Link className="text-link" href="/casos/proactivitis">Estudiar el caso completo <ArrowRight size={17} /></Link>
-              <a className="text-link play-link" href={proactivitisPlayStore} target="_blank" rel="noreferrer"><Smartphone size={16} /> Ver app en Google Play <ArrowUpRight size={15} /></a>
-            </div>
-          </div>
-          <div className="case-browser">
-            <div className="browser-bar"><i /><i /><i /><span>proactivitis.com</span></div>
-            <Image src={featured.image} width={1440} height={900} alt="Plataforma Proactivitis desarrollada por Cynador" />
-            <div className="case-badge"><span>Ecosistema digital</span><b>WEB + APP + SEO + RESERVAS</b></div>
+          <div className="telefonos">
+            <div className="telefono"><Image src="/projects/santo-domingo-m.webp" width={520} height={1125} sizes="250px" priority alt="Página de Santo Domingo Excursion en un teléfono" /></div>
+            <div className="telefono"><Image src="/projects/saona-m.webp" width={520} height={1125} sizes="250px" priority alt="Página de Caribbean Saona Island en un teléfono" /></div>
+            <div className="telefono"><Image src="/projects/party-boat-m.webp" width={520} height={1125} sizes="250px" priority alt="Página de Get Your Party Boat en un teléfono" /></div>
           </div>
         </div>
       </section>
 
-      <section className="section services-section">
-        <div className="wrap section-head split-head">
-          <div><span className="kicker">Lo que construimos</span><h2>Tres disciplinas.<br />Un solo estándar.</h2></div>
-          <p>No administramos redes sociales. Diseñamos, desarrollamos y posicionamos activos digitales que el negocio puede controlar.</p>
-        </div>
-        <div className="wrap services-grid">
-          {services.map((service, index) => (
-            <Link className={`service-card service-${index + 1}`} href={`/servicios/${service.slug}`} key={service.slug}>
-              <span className="service-top"><service.icon /><small>Proyecto a medida</small></span>
-              <h3>{service.name}</h3>
-              <p>{service.promise}</p>
-              <ul>{service.deliverables.slice(0, 3).map((item) => <li key={item}><Check size={14} /> {item}</li>)}</ul>
-              <span className="service-link">Explorar servicio <ArrowUpRight size={16} /></span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="section portfolio-section">
-        <div className="wrap section-head split-head">
-          <div><span className="kicker">Trabajo en producción</span><h2>Webs reales.<br />Negocios reales.</h2></div>
-          <div><p>No presentamos conceptos que nunca salieron al mercado. Estas plataformas están activas y puedes visitarlas.</p><Link className="text-link" href="/proyectos">Ver todos los proyectos <ArrowRight size={16} /></Link></div>
-        </div>
-        <div className="wrap projects-grid">
-          {projects.slice(0, 5).map((project, index) => <ProjectCard project={project} large={index === 0} key={project.slug} />)}
-        </div>
-      </section>
-
-      <section className="section technology-section">
-        <div className="wrap technology-grid">
-          <div className="technology-copy">
-            <span className="kicker">Tecnología con propósito</span>
-            <h2>Diseñamos lo que otros dicen que es imposible.</h2>
-            <p>La tecnología no se muestra para impresionar desarrolladores. Se selecciona para crear velocidad, control, automatización y capacidad de crecer.</p>
-            <div className="tech-pills"><span>Next.js</span><span>TypeScript</span><span>APIs</span><span>Bases de datos</span><span>IA aplicada</span><span>Vercel</span></div>
-          </div>
-          <TechnologyVisual />
-        </div>
-      </section>
-
-      <section className="section seo-scale-section">
-        <div className="wrap seo-scale-grid">
-          <div>
-            <span className="kicker">Cynador también compite</span>
-            <h2>Una web no es una página.<br />Es un <em>territorio de búsqueda.</em></h2>
-            <p>Esta plataforma conecta {services.length} servicios, {industries.length} industrias y {markets.length} mercados para cubrir {totalProgrammaticPages.toLocaleString('en-US')} oportunidades comerciales sin depender de una sola landing.</p>
-            <Link className="primary-btn" href="/servicios/seo-programatico">Ver nuestra arquitectura SEO <ArrowRight size={17} /></Link>
-          </div>
-          <div className="seo-console">
-            <div className="console-head"><span className="live-dot" /> SEO COVERAGE ENGINE <b>ONLINE</b></div>
-            <div className="console-number">{totalProgrammaticPages.toLocaleString('en-US')}</div>
-            <span className="console-label">rutas comerciales conectadas</span>
-            <div className="console-bars"><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /></div>
-            <div className="console-grid"><span><b>{services.length}</b> Servicios</span><span><b>{industries.length}</b> Industrias</span><span><b>{markets.length}</b> Mercados</span></div>
+      <section className="seccion">
+        <div className="caja dos">
+          <h2>Tu próximo cliente ya te está buscando. ¿Qué encuentra?</h2>
+          <div className="texto grande">
+            <p>Si no tienes página, encuentra a otro. Si tienes una que tarda, que no dice el precio o que no se lee en el teléfono, se va sin avisarte. Esa es la parte más cara: las ventas que pierdes sin enterarte.</p>
+            <p>Una buena página hace lo mismo que tu mejor vendedor. Recibe al cliente, entiende lo que necesita, responde sus dudas y le pide que dé el paso. Y lo hace a las tres de la tarde, un domingo o mientras duermes.</p>
+            <p>En Cynador unimos diseño, desarrollo y SEO para construir justo eso: un negocio que trabaja en internet, no un folleto colgado en la web.</p>
           </div>
         </div>
       </section>
 
-      <section className="section process-section">
-        <div className="wrap section-head"><span className="kicker">Cómo trabajamos</span><h2>De una idea a un sistema<br />que puede vender.</h2></div>
-        <div className="wrap process-grid">
-          {process.map((step, index) => <article key={step.number}><b>{step.number}</b>{index < process.length - 1 && <ChevronRight className="process-arrow" />}<h3>{step.name}</h3><p>{step.text}</p></article>)}
+      <section className="seccion suave" id="precios">
+        <div className="caja">
+          <div className="titular"><h2>Elige cómo quieres empezar</h2><p>Todas se diseñan para tu negocio, con tus fotos y con textos que ayudan a vender. Cambia hasta dónde quieres llegar.</p></div>
+          <Planes />
+          <p className="nota">El plazo empieza cuando tenemos tu primer pago, tu logo, tus fotos y la información de tu negocio. Página adicional: US$100. ¿Tienes otra idea? <Link className="enlace" href="/contacto">Cuéntanosla y te damos un precio a medida</Link>.</p>
         </div>
       </section>
 
-      <section className="section global-section">
-        <div className="wrap global-grid">
-          <div>
-            <span className="kicker">Origen local · Ambición global</span>
-            <h2>Nacimos en República Dominicana.<br />Construimos para el mundo.</h2>
-            <p>Entendemos el Caribe, los negocios internacionales y lo difícil que es vender confianza a distancia. Nuestra ubicación es un punto de partida, no una frontera.</p>
-            <div className="global-points"><span><Gauge /> Rendimiento global</span><span><Globe2 /> Arquitectura multilingüe</span><span><Workflow /> Operación remota</span><span><Layers3 /> Sistemas a medida</span></div>
+      <section className="seccion">
+        <div className="caja dos">
+          <div className="texto"><h2>¿Cuál te conviene?</h2><p>Elige según lo que quieres que haga tu cliente. Puedes empezar con una y crecer después: no se tira nada.</p></div>
+          <div className="quien">{quien.map(([caso, ejemplos, p]) => <Link key={p.slug} href={`/comprar/${p.slug}`}><b>{caso}</b><span>{ejemplos}</span><em>{p.nombre.replace('Página ', '')}, {usd(p.precio)}</em></Link>)}</div>
+        </div>
+      </section>
+
+      <section className="seccion suave">
+        <div className="caja">
+          <div className="titular"><h2>Nosotros también vendemos por internet</h2><p>Detrás de Cynador hay negocios de excursiones y traslados que reciben clientes de muchos países. Cada idea que ponemos en tu página la probamos primero en las nuestras. Ábrelas y compruébalo.</p></div>
+          <div className="trabajos">{muestras.map((s) => <ProjectCard key={s} project={getProject(s)!} />)}</div>
+          <p className="mas"><Link className="boton contorno" href="/proyectos">Ver todos los proyectos</Link></p>
+        </div>
+      </section>
+
+      <section className="seccion">
+        <div className="caja dos">
+          <div className="texto"><h2>Proactivitis: una web que se volvió plataforma</h2><div className="captura"><Image src="/projects/proactivitis.webp" width={1440} height={900} sizes="(max-width: 960px) 100vw, 480px" alt="Plataforma Proactivitis desarrollada por Cynador" /></div></div>
+          <div className="texto grande">
+            <p>En turismo cada viajero busca algo distinto: una actividad, un hotel, un idioma, una hora de vuelo. Proactivitis necesitaba responder a todos y, además, ordenar las reservas por dentro.</p>
+            <p>Construimos un solo sistema con catálogo, reservas, pagos, contenido, SEO programático y una aplicación Android publicada en Google Play. Es la misma forma de pensar que aplicamos a un negocio pequeño: que el cliente encuentre, confíe y compre.</p>
+            <p><Link className="enlace" href="/casos/proactivitis">Leer el caso completo</Link></p>
+            <p><a className="enlace" href={proactivitisPlayStore} target="_blank" rel="noreferrer">Ver la aplicación en Google Play</a></p>
           </div>
-          <div className="global-map"><Image src="/visuals/sections/global-network-punta-cana.png" width={1700} height={900} alt="Red digital global con origen en República Dominicana" /><span>REPÚBLICA DOMINICANA<i /></span></div>
         </div>
       </section>
 
+      <section className="seccion suave">
+        <div className="caja">
+          <div className="titular"><h2>Todo lo que tu negocio necesita en internet</h2><p>No tienes que coordinar a un diseñador, un programador y alguien de SEO. Lo hacemos junto, para que cada pieza ayude a la otra.</p></div>
+          <div className="servicios">{services.map((s) => <Link className="servicio" href={`/servicios/${s.slug}`} key={s.slug}><h3>{s.name}</h3><p>{s.promise}</p><p>{s.venta[0]}</p></Link>)}</div>
+          <p className="mas texto"><span>También hacemos: {serviciosAgencia.map((s, i) => <span key={s.slug}>{i > 0 && ', '}<Link className="enlace" href={`/servicios/${s.slug}`}>{s.nombre.replace(/^Agencia de /, '').toLowerCase().replace(/seo/g, 'SEO').replace('google maps', 'Google Maps').replace('(ux)', '(UX)')}</Link></span>)}.</span></p>
+        </div>
+      </section>
+
+      <section className="seccion">
+        <div className="caja">
+          <div className="titular"><h2>De una idea a una página que vende</h2><p>Sabes en qué punto estamos todo el tiempo, y no pagas la segunda mitad hasta ver tu página terminada.</p></div>
+          <ol className="pasos cuatro">
+            <li><h3>Descubrimos</h3><p>Pagas el 50 % y hablamos por WhatsApp. Queremos entender qué vendes, quién te compra y qué te preguntan siempre.</p></li>
+            <li><h3>Diseñamos</h3><p>Ordenamos el mensaje y creamos la página con tu marca. Pides los cambios y los hacemos.</p></li>
+            <li><h3>Construimos</h3><p>Programamos, medimos la velocidad y probamos en teléfonos y computadoras. La ves funcionando en un enlace privado.</p></li>
+            <li><h3>Sale a vender</h3><p>Pagas el otro 50 %, la publicamos con tu dominio y se la presentamos a Google.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section className="seccion suave">
+        <div className="caja">
+          <div className="titular"><h2>¿Ya tienes página y no vende?</h2><p>No la tires todavía. A veces el problema es un botón escondido o un título mal puesto. Por US$50 sabes qué está pasando.</p></div>
+          <Sueltos />
+        </div>
+      </section>
+
+      <section className="seccion">
+        <div className="caja dos">
+          <h2>Nacimos en República Dominicana. Trabajamos con todo el mundo.</h2>
+          <div className="texto grande"><p>Entendemos el Caribe, el turismo y lo difícil que es ganarse la confianza de alguien que está a miles de kilómetros. Trabajamos por WhatsApp y videollamada, así que da igual si tu negocio está en Punta Cana, Santo Domingo, Miami, Panamá o Madrid.</p><p>Hablas siempre con quien hace tu página. En español claro, sin palabras raras y sin dejarte esperando una respuesta.</p></div>
+        </div>
+      </section>
+
+      <section className="seccion suave" id="preguntas">
+        <div className="caja dos"><h2>Lo que todos preguntan antes de empezar</h2><Preguntas items={preguntasVenta} /></div>
+      </section>
       <CTA />
     </main>
   );

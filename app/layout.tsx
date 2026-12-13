@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Manrope, Space_Grotesk } from 'next/font/google';
+import { Bricolage_Grotesque, Instrument_Sans } from 'next/font/google';
 import Script from 'next/script';
 import { Footer } from '@/components/Footer';
 import { GoogleAnalytics } from '@/components/GoogleAnalytics';
@@ -8,30 +8,31 @@ import { JsonLd } from '@/components/JsonLd';
 import { siteUrl } from '@/lib/site-data';
 import { organizationSchema, schemaGraph, websiteSchema } from '@/lib/seo';
 import './globals.css';
+import './crm.css';
 
-const manrope = Manrope({ subsets: ['latin'], variable: '--font-body', display: 'swap' });
-const space = Space_Grotesk({ subsets: ['latin'], variable: '--font-display', display: 'swap' });
+const cuerpo = Instrument_Sans({ subsets: ['latin'], variable: '--font-body', display: 'swap' });
+const titulos = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-display', display: 'swap' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'CYNADOR — Diseño web, desarrollo y SEO de alto nivel',
-    template: '%s | CYNADOR',
+    default: 'Diseño web, desarrollo y SEO en República Dominicana | Cynador',
+    template: '%s | Cynador',
   },
   description:
-    'Diseñamos y desarrollamos páginas web premium, plataformas digitales y sistemas SEO para empresas que quieren convertirse en referentes.',
+    'Diseñamos y desarrollamos páginas web, plataformas digitales y sistemas SEO para negocios que quieren vender más.',
   keywords: ['diseño web premium', 'desarrollo web', 'agencia SEO', 'Next.js', 'SEO programático'],
   authors: [{ name: 'Cynador', url: siteUrl }],
   creator: 'Cynador',
   publisher: 'Cynador',
   openGraph: {
-    title: 'CYNADOR — Digital Business Engine',
+    title: 'Cynador: diseño web, desarrollo y SEO',
     description: 'Páginas web, sistemas de reservas y SEO para negocios que quieren conseguir clientes por internet.',
     type: 'website',
     locale: 'es_DO',
     url: '/',
     siteName: 'Cynador',
-    images: [{ url: '/projects/proactivitis.png', width: 1440, height: 900 }],
+    images: [{ url: '/projects/proactivitis.webp', width: 1440, height: 900 }],
   },
   twitter: { card: 'summary_large_image' },
 };
@@ -39,19 +40,20 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#030814',
-  colorScheme: 'dark',
+  themeColor: '#2d2e83',
+  colorScheme: 'light',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={`${manrope.variable} ${space.variable}`}>
+    <html lang="es" className={`${cuerpo.variable} ${titulos.variable}`}>
       <body>
-        <Script src="https://proactivitis.com/support-widget.js?v=1" data-site="cynador" data-brand="Cynador" data-color="#00c8ff" strategy="afterInteractive" />
+        <Script src="https://proactivitis.com/support-widget.js?v=1" data-site="cynador" data-brand="Cynador" data-color="#2d2e83" strategy="afterInteractive" />
         <GoogleAnalytics />
         <JsonLd data={schemaGraph([organizationSchema(), websiteSchema()])} />
+        <a className="salto" href="#contenido">Ir al contenido</a>
         <Header />
-        {children}
+        <div id="contenido">{children}</div>
         <Footer />
       </body>
     </html>

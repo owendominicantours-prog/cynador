@@ -8,6 +8,8 @@ import {
   siteUrl,
 } from '@/lib/site-data';
 
+import { productos, type Producto } from '@/lib/planes';
+
 export const organizationId = `${siteUrl}/#organization`;
 export const websiteId = `${siteUrl}/#website`;
 
@@ -28,7 +30,7 @@ export function buildMetadata({
   title,
   description,
   path,
-  image = '/projects/proactivitis.png',
+  image = '/projects/proactivitis.webp',
   keywords = [],
   type = 'website',
 }: {
@@ -84,7 +86,7 @@ export function organizationSchema() {
     '@id': organizationId,
     name: 'Cynador',
     alternateName: 'Cynador Digital Business Engine',
-    slogan: 'No hacemos páginas web. Construimos negocios que venden.',
+    slogan: 'Páginas web con precio fijo: la mitad al empezar y la mitad al terminar.',
     url: siteUrl,
     logo: {
       '@type': 'ImageObject',
@@ -94,7 +96,7 @@ export function organizationSchema() {
       caption: 'Cynador',
     },
     image: { '@id': `${siteUrl}/#logo` },
-    description: 'Agencia de diseño web, desarrollo de plataformas, aplicaciones y SEO técnico para empresas que buscan una ventaja digital.',
+    description: 'Agencia de República Dominicana que hace páginas web desde US$500, auditorías web y SEO y asesoría de marketing.',
     email: contactEmail,
     telephone: contactPhoneDisplay,
     areaServed: { '@type': 'Place', name: 'Worldwide' },
@@ -119,14 +121,7 @@ export function organizationSchema() {
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Servicios de Cynador',
-      itemListElement: services.map((service) => ({
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: service.name,
-          url: absoluteUrl(`/servicios/${service.slug}`),
-        },
-      })),
+      itemListElement: productos.map((p) => ofertaSchema(p)),
     },
   };
 }
@@ -138,9 +133,9 @@ export function websiteSchema() {
     url: siteUrl,
     name: 'Cynador',
     alternateName: 'Cynador Digital Business Engine',
-    description: 'Diseño web premium, desarrollo de plataformas, aplicaciones y SEO para empresas que quieren liderar.',
+    description: 'Páginas web con precio fijo, auditoría web y SEO y asesoría de marketing.',
     publisher: { '@id': organizationId },
-    inLanguage: ['es', 'en'],
+    inLanguage: 'es',
   };
 }
 
@@ -265,3 +260,17 @@ export const projectsItemList = projects.map((project) => ({
 }));
 
 export const industryNames = industries.map((industry) => industry.name);
+
+export function ofertaSchema(p: Producto) {
+  return {
+    '@type': 'Offer',
+    name: p.nombre,
+    description: `${p.para} Entrega: ${p.entrega}.`,
+    price: String(p.precio),
+    priceCurrency: 'USD',
+    availability: 'https://schema.org/InStock',
+    url: absoluteUrl(`/comprar/${p.slug}`),
+    seller: { '@id': organizationId },
+    itemOffered: { '@type': 'Service', name: p.nombre, provider: { '@id': organizationId } },
+  };
+}

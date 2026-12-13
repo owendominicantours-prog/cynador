@@ -1,20 +1,13 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
 import type { Project } from '@/lib/site-data';
 
-export function ProjectCard({ project, large = false }: { project: Project; large?: boolean }) {
+export function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className={`project-card${large ? ' project-card-large' : ''}`}>
-      <Link className="project-image" href={`/proyectos/${project.slug}`}>
-        <Image src={project.image} width={1440} height={900} alt={`Proyecto ${project.name}`} />
-        <span>Ver caso <ArrowUpRight size={16} /></span>
-      </Link>
-      <div className="project-copy">
-        <small>{project.category}</small>
-        <h3><Link href={`/proyectos/${project.slug}`}>{project.name}</Link></h3>
-        <p>{project.summary}</p>
-      </div>
-    </article>
+    <Link className="trabajo" href={`/proyectos/${project.slug}`}>
+      <span className="marco"><Image src={project.image} width={1440} height={900} sizes="(max-width: 680px) 100vw, 580px" alt={`Página web de ${project.name}`} /></span>
+      <h3>{project.name}</h3>
+      <p>{project.summary}</p>
+    </Link>
   );
 }

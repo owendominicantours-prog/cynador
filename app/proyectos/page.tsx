@@ -11,14 +11,14 @@ export const metadata: Metadata = buildMetadata({ title, description, path: '/pr
 
 export default function ProjectsPage() {
   return (
-    <main className="interior-main">
+    <main>
       <JsonLd data={schemaGraph([
         webPageSchema({ path: '/proyectos', name: title, description, type: 'CollectionPage', mainEntityId: `${absoluteUrl('/proyectos')}#itemlist` }),
         breadcrumbSchema('/proyectos', [{ name: 'Inicio', path: '/' }, { name: 'Proyectos', path: '/proyectos' }]),
         itemListSchema({ path: '/proyectos', name: 'Proyectos construidos por Cynador', items: projectsItemList }),
       ])} />
-      <section className="interior-hero"><div className="wrap"><span className="kicker">Trabajo activo</span><h1>No mostramos humo.<br />Mostramos lo que está <em>en producción.</em></h1><p>Plataformas, webs comerciales y sistemas creados por Cynador que hoy reciben usuarios, generan solicitudes y sostienen operaciones reales.</p></div></section>
-      <section className="section"><div className="wrap projects-grid">{projects.map((project, index) => <ProjectCard project={project} large={index === 0} key={project.slug} />)}</div></section>
+      <section className="cabecera"><div className="caja"><h1>Mostramos lo que está en producción</h1><p>Plataformas, webs comerciales y sistemas creados por Cynador que hoy reciben usuarios y solicitudes reales. Ábrelos en tu teléfono, pruébalos e imagina tu negocio ahí.</p></div></section>
+      <section className="seccion"><div className="caja trabajos">{projects.map((project) => <ProjectCard project={project} key={project.slug} />)}</div></section>
       <CTA />
     </main>
   );
