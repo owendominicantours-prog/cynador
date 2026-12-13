@@ -37,7 +37,7 @@ export default function Home() {
         <div className="caja">
           <div className="portada-texto">
             <h1>Diseño web que convierte visitas en clientes</h1>
-            <p>Ahora mismo alguien busca en Google lo que tú vendes. Hacemos la página que te encuentra ese cliente, lo convence y lo pone a escribirte.</p>
+            <p>Ahora mismo alguien busca en Google lo que tú vendes. Hacemos la página que ese cliente encuentra, entiende y usa para escribirte.</p>
             <div className="acciones">
               <a className="boton comprar" href="#precios">Quiero mi página</a>
               <a className="boton contorno" href={whatsappQuoteUrl} target="_blank" rel="noreferrer"><MessageCircle aria-hidden="true" /> Preguntar por WhatsApp</a>
@@ -45,9 +45,9 @@ export default function Home() {
             <p className="portada-nota">Desde US$500. Empiezas con la mitad y pagas el resto cuando está terminada.</p>
           </div>
           <div className="telefonos">
-            <div className="telefono"><Image src="/projects/santo-domingo-m.webp" width={520} height={1125} sizes="250px" priority alt="Página de Santo Domingo Excursion en un teléfono" /></div>
-            <div className="telefono"><Image src="/projects/saona-m.webp" width={520} height={1125} sizes="250px" priority alt="Página de Caribbean Saona Island en un teléfono" /></div>
-            <div className="telefono"><Image src="/projects/party-boat-m.webp" width={520} height={1125} sizes="250px" priority alt="Página de Get Your Party Boat en un teléfono" /></div>
+            <div className="telefono"><Image src="/projects/santo-domingo-m.webp" width={520} height={1125} unoptimized priority alt="Página de Santo Domingo Excursion en un teléfono" /></div>
+            <div className="telefono"><Image src="/projects/saona-m.webp" width={520} height={1125} unoptimized priority alt="Página de Caribbean Saona Island en un teléfono" /></div>
+            <div className="telefono"><Image src="/projects/party-boat-m.webp" width={520} height={1125} unoptimized priority alt="Página de Get Your Party Boat en un teléfono" /></div>
           </div>
         </div>
       </section>

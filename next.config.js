@@ -55,7 +55,7 @@ const viejas = [
 const nextConfig = {
   ...(process.env.SELF_HOSTED === 'true' ? { output: 'standalone', experimental: { cpus: 1 } } : {}),
   images: {
-    formats: ['image/avif', 'image/webp'],
+    formats: ['image/webp'], // avif tarda segundos en generarse en la primera visita
   },
   turbopack: {
     root: __dirname,
