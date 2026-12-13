@@ -254,3 +254,24 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @media (max-width: 960px) { .mitades { grid-template-columns: 1fr; } .cuatro { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 680px) { .cuatro { grid-template-columns: 1fr; } .grande p { font-size: 17px; } }
 @media (max-width: 680px) { .quien a { grid-template-columns: 1fr; gap: 3px; } .quien em { grid-column: 1; grid-row: auto; color: var(--indigo); } }
+/* Página de venta de cada producto */
+.portada.venta .caja { display: block; min-height: 0; }
+.venta .portada-texto { max-width: 880px; padding: 76px 0 84px; }
+.venta h1 { font-size: clamp(34px, 5vw, 64px); }
+.venta .portada-texto > p { max-width: 680px; }
+.venta .venta-nombre { color: white; font-weight: 700; font-size: 18px; }
+.titular.ancha { max-width: 820px; }
+.titular.ancha p { font-size: 18.5px; }
+.razones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 40px; }
+.razones.pares { grid-template-columns: 1fr 1fr; }
+.razones li { display: grid; gap: 8px; align-content: start; border-top: 2px solid var(--indigo); padding-top: 18px; }
+.tecnica { background: #17182f; color: white; }
+.tecnica p, .tecnica dd { color: #c3c5e0; }
+.tecnica dl { display: grid; margin: 0; }
+.tecnica dl div { display: grid; grid-template-columns: 1fr 1.5fr; gap: 6px 28px; border-top: 1px solid #3a3c63; padding: 18px 0; }
+.tecnica dt { font-family: var(--font-display), Arial, sans-serif; font-weight: 700; font-size: 19px; line-height: 1.25; }
+.tecnica dd { margin: 0; }
+#empezar .compra { padding: 0; }
+#empezar .resumen h2 { font-size: clamp(28px, 3.4vw, 44px); }
+@media (max-width: 960px) { .razones { grid-template-columns: 1fr; } }
+@media (max-width: 680px) { .razones.pares { grid-template-columns: 1fr; } .venta .portada-texto { padding: 36px 0 42px; } .tecnica dl div { grid-template-columns: 1fr; } .titular.ancha p { font-size: 17px; } }

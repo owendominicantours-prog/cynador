@@ -106,6 +106,19 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="seccion tecnica">
+        <div className="caja dos">
+          <div className="texto"><h2>Tecnología con propósito</h2><p>El código, el diseño y la experiencia del cliente se trabajan a la vez. La tecnología no está para impresionar: está para que tu web abra rápido, sea fácil de usar y pueda crecer.</p></div>
+          <dl>
+            <div><dt>Next.js, React y TypeScript</dt><dd>Desarrollo a medida para webs rápidas, tiendas, reservas y plataformas.</dd></div>
+            <div><dt>WordPress</dt><dd>Diseño propio sobre un panel conocido, para quien quiere publicar por su cuenta.</dd></div>
+            <div><dt>Diseño UX/UI</dt><dd>Pantallas pensadas para el teléfono, con un camino claro hasta la compra.</dd></div>
+            <div><dt>APIs, bases de datos y pagos</dt><dd>Tu web conectada con WhatsApp, correo, CRM, calendario y cobro con tarjeta.</dd></div>
+            <div><dt>SEO e inteligencia artificial</dt><dd>Estructura que entienden Google y los asistentes que hoy recomiendan negocios.</dd></div>
+          </dl>
+        </div>
+      </section>
+
       <section className="seccion">
         <div className="caja">
           <div className="titular"><h2>De una idea a una página que vende</h2><p>Sabes en qué punto estamos todo el tiempo, y no pagas la segunda mitad hasta ver tu página terminada.</p></div>

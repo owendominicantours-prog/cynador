@@ -9,7 +9,10 @@ export function CompraForm({ producto, pregunta, boton, precio }: { producto: st
   const [error, setError] = useState('');
 
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).has('cancelado')) setError('El pago no se completó y no se te cobró nada. Puedes intentarlo otra vez.');
+    if (new URLSearchParams(window.location.search).has('cancelado')) {
+      setError('El pago no se completó y no se te cobró nada. Puedes intentarlo otra vez.');
+      document.getElementById('empezar')?.scrollIntoView();
+    }
     // Al volver atrás desde la página de pago, el botón debe funcionar de nuevo.
     const volver = () => setEnviando(false);
     window.addEventListener('pageshow', volver);
